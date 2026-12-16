@@ -430,3 +430,20 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
 @media (max-width:760px){.book--stay .field input{font-size:15px}}
 @media (max-width:760px){.book--stay .field input{font-size:14px}.book--stay .field input::-webkit-calendar-picker-indicator{margin:0;padding:0;width:14px}}
 @media (max-width:760px){.book--stay .field{padding:12px 12px}.book--stay .field input{font-size:13.5px;letter-spacing:-.01em}}
+
+/* Logo en la navbar */
+.site-header .brand img{height:64px;width:auto;transition:transform .35s var(--ease)}
+.site-header .brand img.w{filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.site-header .brand:hover img{transform:translateY(-2px)}
+@media (max-width:760px){.site-header .brand img{height:52px}}
+
+/* Logo vectorial del hero con animación de trazado */
+.hero-mark{margin:0;line-height:0}
+.hero-logo-svg{width:min(440px,72vw);height:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 2px 16px rgba(0,0,0,.28))}
+.hero-logo-svg path{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:mp-draw 1.9s cubic-bezier(.45,0,.25,1) var(--d,0s) forwards,mp-fill .9s ease calc(var(--d,0s) + 1.5s) forwards}
+@keyframes mp-draw{to{stroke-dashoffset:0}}
+@keyframes mp-fill{to{fill-opacity:1;stroke-opacity:0}}
+.hero .tagline{opacity:0;animation:rise 1.2s var(--ease) 2.6s forwards}
+@media (prefers-reduced-motion:reduce){.hero-logo-svg path{fill-opacity:1;stroke-dashoffset:0;stroke-opacity:0}.hero .tagline{opacity:1}}
+@media (max-width:760px){.hero-logo-svg{width:min(320px,78vw)}}
+.hero h1.hero-mark{position:static}.hero-mark + .tagline{margin-top:22px}
