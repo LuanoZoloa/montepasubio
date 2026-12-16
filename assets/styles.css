@@ -437,13 +437,18 @@ h2 em,h3 em{font-style:normal;color:var(--sky)}
 .site-header .brand:hover img{transform:translateY(-2px)}
 @media (max-width:760px){.site-header .brand img{height:52px}}
 
-/* Logo vectorial del hero con animación de trazado */
+/* Logo vectorial del hero: trazado de izquierda a derecha, relleno todo junto, textos curvos girando */
 .hero-mark{margin:0;line-height:0}
 .hero-logo-svg{width:min(440px,72vw);height:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 2px 16px rgba(0,0,0,.28))}
-.hero-logo-svg path{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:mp-draw 1.9s cubic-bezier(.45,0,.25,1) var(--d,0s) forwards,mp-fill .9s ease calc(var(--d,0s) + 1.5s) forwards}
+.hero-logo-svg path{fill:#fff}
+.hero-logo-svg .mark path{fill-opacity:0;stroke:#fff;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:mp-draw 1.9s cubic-bezier(.45,0,.25,1) var(--d,0s) forwards,mp-fill .9s ease 2.9s forwards}
+.hero-logo-svg .arc{transform-box:view-box;transform-origin:var(--cx) var(--cy);opacity:0;animation:mp-spin-top 2.2s cubic-bezier(.22,.8,.25,1) .5s forwards}
+.hero-logo-svg .arc--bot{animation-name:mp-spin-bot}
 @keyframes mp-draw{to{stroke-dashoffset:0}}
 @keyframes mp-fill{to{fill-opacity:1;stroke-opacity:0}}
-.hero .tagline{opacity:0;animation:rise 1.2s var(--ease) 2.6s forwards}
-@media (prefers-reduced-motion:reduce){.hero-logo-svg path{fill-opacity:1;stroke-dashoffset:0;stroke-opacity:0}.hero .tagline{opacity:1}}
+@keyframes mp-spin-top{from{opacity:0;transform:rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes mp-spin-bot{from{opacity:0;transform:rotate(40deg)}to{opacity:1;transform:none}}
+.hero .tagline{opacity:0;animation:rise 1.2s var(--ease) 3.4s forwards}
+@media (prefers-reduced-motion:reduce){.hero-logo-svg .mark path{fill-opacity:1;stroke-dashoffset:0;stroke-opacity:0}.hero-logo-svg .arc{opacity:1;transform:none}.hero .tagline{opacity:1}}
 @media (max-width:760px){.hero-logo-svg{width:min(320px,78vw)}}
 .hero h1.hero-mark{position:static}.hero-mark + .tagline{margin-top:22px}
